@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Shell from "@/components/Shell";
 import Header from "@/components/Header";
 import PillButton from "@/components/PillButton";
@@ -13,6 +14,7 @@ export default function Discover() {
   const [activeTab, setActiveTab] = useState("Courts");
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedSlots, setSelectedSlots] = useState<Record<string, string>>({});
+  const router = useRouter();
 
   const filtered = activeFilter === "All"
     ? courts
@@ -80,7 +82,7 @@ export default function Discover() {
           className="w-full h-40 object-cover vintage-filter rounded-[20px] mt-4"
         />
         <div className="mt-4">
-          <PillButton variant="solid">
+          <PillButton variant="solid" onClick={() => router.push("/court/c1")}>
             Book a Court <span className="font-mono">→</span>
           </PillButton>
         </div>
@@ -95,7 +97,8 @@ export default function Discover() {
         {filtered.map((court) => (
           <div
             key={court.id}
-            className="bg-stone text-ink rounded-[24px] p-5 transition-shadow duration-200 hover:shadow-xl"
+            onClick={() => router.push(`/court/${court.id}`)}
+            className="bg-stone text-ink rounded-[24px] p-5 transition-shadow duration-200 hover:shadow-xl cursor-pointer"
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
